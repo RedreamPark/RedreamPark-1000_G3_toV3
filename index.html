@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>목적격보어로 쓰이는 부정사 종합 복습</title>
+<style>
+:root{
+  --bg:#F4F2EE;
+  --card:#FFFFFF;
+  --border:rgba(0,0,0,0.08);
+  --text:#1C1C1C;
+  --muted:#6B6B6B;
+  --green:#1D9E75;
+  --green-d:#0F6E56;
+  --green-l:#E1F5EE;
+  --green-deep:#085041;
+  --red:#C0392B;
+  --red-l:#FDECEA;
+  --red-deep:#5C1A14;
+  --amber:#D97706;
+  --blue:#1A5FAD;
+  --blue-l:#E8F0FB;
+  --blue-deep:#0C2F5A;
+  --purple:#6B3FA0;
+  --purple-l:#F0EAF9;
+  --purple-deep:#2E1248;
+  --r:14px;
+  --rs:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent;}
+#app{max-width:680px;margin:0 auto;padding:18px 14px 80px;}
+
+.brand{text-align:center;font-size:11px;font-weight:800;letter-spacing:0.18em;color:var(--green);text-transform:uppercase;margin-bottom:14px;}
+
+.intro-title{font-size:24px;font-weight:800;line-height:1.3;margin-bottom:6px;text-align:center;}
+.intro-sub{font-size:13px;color:var(--muted);margin-bottom:20px;text-align:center;}
+.unit-badge{display:inline-block;background:var(--green-l);color:var(--green-deep);padding:5px 12px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:14px;}
+
+.block{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;}
+.block-title{font-size:12px;font-weight:800;color:var(--green-deep);margin-bottom:10px;letter-spacing:0.04em;text-transform:uppercase;}
+
+.section-list{display:flex;flex-direction:column;gap:8px;}
+.section-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#FAFAF7;border-radius:var(--rs);cursor:pointer;transition:background 0.12s;}
+.section-row:hover{background:var(--green-l);}
+.section-row input[type="checkbox"]{width:18px;height:18px;cursor:pointer;accent-color:var(--green);}
+.section-row label{flex:1;font-size:13px;cursor:pointer;color:var(--text);}
+.section-row .count{font-size:11px;color:var(--muted);font-weight:600;background:rgba(0,0,0,0.05);padding:2px 8px;border-radius:99px;}
+
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 0;border-top:1px solid var(--border);}
+.settings-row label{font-size:13px;color:var(--text);font-weight:600;}
+.settings-row input[type="number"]{width:70px;padding:6px 10px;border:1px solid var(--border);border-radius:var(--rs);font-size:14px;font-family:inherit;text-align:center;}
+.settings-row .max-hint{font-size:11px;color:var(--muted);}
+
+.timer-info{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.timer-pill{flex:1;background:#FAFAF7;border-radius:var(--rs);padding:8px 10px;font-size:11px;text-align:center;}
+.timer-pill strong{display:block;font-size:14px;color:var(--text);margin-bottom:2px;}
+.timer-pill span{color:var(--muted);}
+
+.history-empty{font-size:13px;color:var(--muted);text-align:center;padding:8px 0;font-style:italic;}
+.history-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.04);font-size:13px;}
+.history-row:last-child{border-bottom:none;}
+.history-date{color:var(--muted);font-size:12px;}
+.history-score{font-weight:700;color:var(--green-deep);}
+.history-pct{font-size:11px;color:var(--muted);margin-left:6px;}
+.history-clear{font-size:11px;color:var(--red);background:none;border:none;cursor:pointer;font-family:inherit;margin-top:8px;}
+
+.start-btn{width:100%;padding:16px;background:var(--green);color:white;border:none;border-radius:var(--r);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;}
+.start-btn:hover:not(:disabled){background:var(--green-d);}
+.start-btn:disabled{background:#C5C5C5;cursor:not-allowed;}
+.start-warn{font-size:12px;color:var(--red);text-align:center;margin-top:8px;}
+
+.verb-table{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px;font-size:12px;}
+.verb-item{padding:3px 0;color:var(--text);line-height:1.5;}
+.verb-item strong{color:var(--green-deep);font-weight:700;}
+
+.notice-box{background:#FFFBE6;border-left:3px solid #D97706;padding:8px 11px;border-radius:6px;font-size:11px;line-height:1.5;color:#5A3005;margin-top:10px;}
+
+/* QUIZ */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.q-counter{font-size:13px;color:var(--muted);font-weight:600;}
+.q-counter strong{color:var(--text);font-size:15px;}
+.exit-btn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:inherit;padding:4px 8px;}
+
+.timer-bar{height:6px;background:rgba(0,0,0,0.08);border-radius:99px;margin-bottom:6px;overflow:hidden;}
+.timer-bar-fill{height:100%;background:var(--green);border-radius:99px;transition:width 1s linear, background 0.3s;}
+.timer-text{text-align:right;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:12px;}
+.timer-text.warn{color:var(--amber);}
+.timer-text.danger{color:var(--red);}
+
+.progress{height:3px;background:rgba(0,0,0,0.06);border-radius:99px;margin-bottom:14px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--text);border-radius:99px;transition:width 0.3s;}
+
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 16px;margin-bottom:14px;}
+
+.type-badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:0.03em;margin-bottom:12px;}
+.type-badge.choice{background:var(--blue-l);color:var(--blue-deep);}
+.type-badge.order{background:var(--purple-l);color:var(--purple-deep);}
+.type-badge.correct{background:#FEF3E2;color:#5A3005;}
+
+.q-source{display:inline-block;font-size:10px;color:var(--muted);background:rgba(0,0,0,0.04);padding:2px 7px;border-radius:99px;margin-left:5px;font-weight:600;letter-spacing:0.02em;}
+
+.q-prompt{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.6;}
+.q-ko-label{display:inline-block;background:#FFFBE6;color:#5A3005;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;margin-bottom:8px;}
+
+.q-sentence{font-size:17px;line-height:1.75;color:var(--text);font-weight:500;}
+.q-sentence .mark{background:#FFF3B0;font-weight:700;padding:1px 4px;border-radius:4px;text-decoration:underline;}
+.q-sentence .bracket{background:#FFF3B0;font-weight:700;padding:1px 4px;border-radius:4px;color:var(--purple-deep);}
+.blank-slot{display:inline-block;min-width:50px;border-bottom:2px solid var(--purple);margin:0 3px;vertical-align:bottom;height:1.3em;}
+
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.choice-btn{background:white;border:1px solid var(--border);border-radius:var(--rs);padding:13px 15px;text-align:left;font-size:15px;cursor:pointer;font-family:inherit;color:var(--text);transition:all 0.12s;display:flex;align-items:flex-start;gap:10px;line-height:1.55;}
+.choice-btn:hover:not(:disabled){border-color:var(--green);background:var(--green-l);}
+.choice-btn:disabled{cursor:not-allowed;}
+.choice-mark{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);flex-shrink:0;margin-top:1px;}
+.choice-btn.correct{border-color:var(--green);background:var(--green-l);color:var(--green-deep);}
+.choice-btn.correct .choice-mark{background:var(--green);color:white;}
+.choice-btn.wrong{border-color:var(--red);background:var(--red-l);color:var(--red-deep);}
+.choice-btn.wrong .choice-mark{background:var(--red);color:white;}
+
+/* Order */
+.order-context{background:#FAFAF7;padding:10px 12px;border-radius:var(--rs);font-size:15px;color:var(--text);margin-top:10px;line-height:1.8;}
+.context-blank{display:inline-block;border-bottom:2px dashed var(--purple);min-width:80px;height:1.3em;vertical-align:bottom;margin:0 3px;}
+
+.answer-area{background:#FAFAF7;border:1.5px dashed var(--border);border-radius:var(--rs);padding:11px 13px;min-height:52px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:10px;}
+.answer-area.correct{border-color:var(--green);background:var(--green-l);border-style:solid;}
+.answer-area.wrong{border-color:var(--red);background:var(--red-l);border-style:solid;}
+
+.picked-word{background:white;border:1px solid var(--purple);color:var(--purple-deep);padding:6px 11px;border-radius:var(--rs);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.12s;}
+.picked-word:hover:not(:disabled){background:var(--red-l);border-color:var(--red);color:var(--red-deep);}
+.picked-word:disabled{cursor:default;}
+.answer-area.correct .picked-word{border-color:var(--green);color:var(--green-deep);background:white;}
+.answer-area.wrong .picked-word{border-color:var(--red);color:var(--red-deep);background:white;}
+
+.word-bank{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:11px;background:rgba(0,0,0,0.03);border-radius:var(--rs);}
+.word-btn{background:white;border:1px solid var(--border);color:var(--text);padding:8px 13px;border-radius:var(--rs);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.12s;}
+.word-btn:hover:not(.used):not(:disabled){border-color:var(--purple);background:var(--purple-l);color:var(--purple-deep);}
+.word-btn.used{opacity:0.22;cursor:default;}
+.word-btn:disabled{cursor:default;}
+
+.empty-hint{color:var(--muted);font-size:13px;font-style:italic;}
+
+.submit-btn{width:100%;margin-top:12px;padding:12px;background:var(--green);color:white;border:none;border-radius:var(--rs);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+.submit-btn:disabled{background:#C5C5C5;cursor:not-allowed;}
+
+.feedback{margin-top:13px;padding:11px 13px;border-radius:var(--rs);font-size:13px;line-height:1.55;}
+.feedback.ok{background:var(--green-l);color:var(--green-deep);border-left:3px solid var(--green);}
+.feedback.no{background:var(--red-l);color:var(--red-deep);border-left:3px solid var(--red);}
+.feedback.timeout{background:#FEF3E2;color:#5A3005;border-left:3px solid var(--amber);}
+.feedback-title{font-weight:700;margin-bottom:3px;font-size:13px;}
+.correct-ans{font-weight:700;}
+
+.next-btn{width:100%;margin-top:10px;padding:13px;background:var(--text);color:white;border:none;border-radius:var(--rs);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+
+.result-hero{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px 18px;margin-bottom:14px;text-align:center;}
+.result-emoji{font-size:44px;margin-bottom:4px;}
+.result-msg{font-size:15px;font-weight:700;margin-bottom:12px;}
+.result-score{font-size:44px;font-weight:800;color:var(--green);line-height:1;margin-bottom:4px;}
+.result-score .total{font-size:22px;color:var(--muted);font-weight:600;}
+.result-percent{font-size:13px;color:var(--muted);}
+.result-time{font-size:12px;color:var(--muted);margin-top:6px;}
+
+.review-title{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:10px;letter-spacing:0.06em;text-transform:uppercase;}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:12px 14px;margin-bottom:7px;}
+.review-num{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:3px;letter-spacing:0.04em;}
+.review-q{font-size:14px;color:var(--text);margin-bottom:5px;line-height:1.55;}
+.review-q .blank-slot{min-width:40px;}
+.review-q .mark{background:#FFF3B0;padding:1px 3px;border-radius:3px;font-weight:700;}
+.review-q .bracket{background:#FFF3B0;padding:1px 3px;border-radius:3px;font-weight:700;color:var(--purple-deep);}
+.review-ans{font-size:12px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;}
+.review-label{color:var(--muted);font-size:11px;font-weight:700;min-width:42px;}
+.review-val.wrong{color:var(--red-deep);text-decoration:line-through;}
+.review-val.timeout{color:var(--amber);font-style:italic;}
+.review-val.correct{color:var(--green-deep);font-weight:700;}
+.review-explain{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5;}
+
+.retry-btn{width:100%;padding:13px;background:var(--green);color:white;border:none;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:12px;}
+.review-wrong-only{width:100%;padding:13px;background:white;color:var(--text);border:1px solid var(--border);border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:7px;}
+.home-btn{width:100%;padding:13px;background:white;color:var(--muted);border:1px solid var(--border);border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:7px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const ALL_Q = [
+  // ===== s1: POINT 8 예문 (to부정사 목적격보어) =====
+  {id:1, section:'s1', type:'choice', src:'POINT 8 759',
+    sentence:'Lisa asked me ___ shopping with her tomorrow.',
+    choices:['to go','go'], answer:'to go',
+    explain:'ask + 목적어 + to부정사 (~에게 ~해주길 부탁하다)'},
+  {id:2, section:'s1', type:'choice', src:'POINT 8 760',
+    sentence:'My friend allowed me ___ his new computer.',
+    choices:['to use','use'], answer:'to use',
+    explain:'allow + 목적어 + to부정사 (~에게 ~하게 허락하다)'},
+  {id:3, section:'s1', type:'choice', src:'POINT 8',
+    sentence:'The coach got the players ___ daily.',
+    choices:['to practice','practice'], answer:'to practice',
+    explain:'get + 목적어 + to부정사 (~에게 ~하게 하다/시키다)'},
+  {id:4, section:'s1', type:'choice', src:'POINT 8',
+    sentence:'She wants her friend ___ her on the trip.',
+    choices:['to join','join'], answer:'to join',
+    explain:'want + 목적어 + to부정사 (~가 ~하기를 원하다)'},
+
+  // ===== s2: POINT 8 암기 필수 동사 + 목적격보어 (to do vs do) =====
+  {id:5, section:'s2', type:'choice', src:'암기 필수',
+    ko:'그녀는 나에게 일찍 오라고 부탁했다.',
+    sentence:'She asked me ___ early.',
+    choices:['to come','come'], answer:'to come',
+    explain:'ask + O + to부정사'},
+  {id:6, section:'s2', type:'choice', src:'암기 필수',
+    ko:'부모님은 내가 외출하는 것을 허락하셨다.',
+    sentence:'My parents allowed me ___ out.',
+    choices:['to go','go'], answer:'to go',
+    explain:'allow + O + to부정사'},
+  {id:7, section:'s2', type:'choice', src:'암기 필수',
+    ko:'선생님은 우리에게 조용히 하라고 명령하셨다.',
+    sentence:'The teacher ordered us ___ quiet.',
+    choices:['to be','be'], answer:'to be',
+    explain:'order + O + to부정사'},
+  {id:8, section:'s2', type:'choice', src:'암기 필수',
+    ko:'그는 내가 일을 끝내게 해주었다.',
+    sentence:'He got me ___ the work.',
+    choices:['to finish','finish'], answer:'to finish',
+    explain:'get + O + to부정사 (~하게 하다/시키다)'},
+  {id:9, section:'s2', type:'choice', src:'암기 필수',
+    ko:'나는 네가 행복하길 원해.',
+    sentence:'I want you ___ happy.',
+    choices:['to be','be'], answer:'to be',
+    explain:'want + O + to부정사'},
+  {id:10, section:'s2', type:'choice', src:'암기 필수',
+    ko:'그 앱은 우리가 빨리 배울 수 있게 한다.',
+    sentence:'The app enables us ___ quickly.',
+    choices:['to learn','learn'], answer:'to learn',
+    explain:'enable + O + to부정사 (~가 ~할 수 있게 하다)'},
+  {id:11, section:'s2', type:'choice', src:'암기 필수',
+    ko:'그녀는 그가 떠나도록 설득했다.',
+    sentence:'She persuaded him ___.',
+    choices:['to leave','leave'], answer:'to leave',
+    explain:'persuade + O + to부정사 (~가 ~하도록 설득하다)'},
+  {id:12, section:'s2', type:'choice', src:'암기 필수',
+    ko:'그는 나에게 더 열심히 공부하라고 조언했다.',
+    sentence:'He advised me ___ harder.',
+    choices:['to study','study'], answer:'to study',
+    explain:'advise + O + to부정사 (~에게 ~하라고 조언하다)'},
+  {id:13, section:'s2', type:'choice', src:'암기 필수',
+    ko:'음악은 나에게 동기를 부여하여 운동하게 한다.',
+    sentence:'Music motivates me ___.',
+    choices:['to exercise','exercise'], answer:'to exercise',
+    explain:'motivate + O + to부정사 (~에게 동기 부여하여 ~하게 하다)'},
+  {id:14, section:'s2', type:'choice', src:'암기 필수',
+    ko:'그는 나에게 진실을 말하라고 했다.',
+    sentence:'He told me ___ the truth.',
+    choices:['to tell','tell'], answer:'to tell',
+    explain:'tell + O + to부정사 (~에게 ~하라고 말하다)'},
+  {id:15, section:'s2', type:'choice', src:'암기 필수',
+    ko:'경찰은 우리에게 멈추라고 경고했다.',
+    sentence:'The police warned us ___.',
+    choices:['to stop','stop'], answer:'to stop',
+    explain:'warn + O + to부정사 (~에게 ~하라고 경고하다)'},
+  {id:16, section:'s2', type:'choice', src:'암기 필수',
+    ko:'나는 네가 시험에 합격할 거라 예상한다.',
+    sentence:'I expect you ___ the exam.',
+    choices:['to pass','pass'], answer:'to pass',
+    explain:'expect + O + to부정사 (~가 ~하기를 기대하다)'},
+  {id:17, section:'s2', type:'choice', src:'암기 필수',
+    ko:'그 사고는 우리를 늦게 만들었다.',
+    sentence:'The accident caused us ___ late.',
+    choices:['to be','be'], answer:'to be',
+    explain:'cause + O + to부정사 (~가 ~하게 하다[만들다])'},
+  {id:18, section:'s2', type:'choice', src:'암기 필수',
+    ko:'그녀는 그가 가입하도록 격려했다.',
+    sentence:'She encouraged him ___.',
+    choices:['to join','join'], answer:'to join',
+    explain:'encourage + O + to부정사 (~가 ~하게 격려하다)'},
+
+  // ===== s3: POINT 9 예문 (원형부정사 목적격보어) =====
+  {id:19, section:'s3', type:'choice', src:'POINT 9 761',
+    sentence:'The teacher let us ___ a letter to our parents.',
+    choices:['write','to write'], answer:'write',
+    explain:'사역동사 let + O + 원형부정사 (to 없이 동사원형)'},
+  {id:20, section:'s3', type:'choice', src:'POINT 9 762',
+    sentence:"Music can help you ___ better when you're upset.",
+    choices:['feel','to feel'], answer:'feel',
+    explain:'help + O + 원형부정사 또는 to부정사 둘 다 가능. 여기선 feel/to feel 모두 OK (이 문제는 원형부정사로 출제)'},
+  {id:21, section:'s3', type:'choice', src:'POINT 9 763',
+    sentence:'I saw my brother ___ in his room.',
+    choices:['dance','to dance'], answer:'dance',
+    explain:'지각동사 see + O + 원형부정사'},
+  {id:22, section:'s3', type:'choice', src:'POINT 9',
+    sentence:"I didn't hear the alarm ___ in the morning.",
+    choices:['ring','to ring'], answer:'ring',
+    explain:'지각동사 hear + O + 원형부정사'},
+
+  // ===== s4: POINT 9 사역동사 / 지각동사 ===== 
+  {id:23, section:'s4', type:'choice', src:'사역동사 let',
+    ko:'엄마는 내가 영화를 보게 해주셨다.',
+    sentence:'Mom let me ___ a movie.',
+    choices:['watch','to watch'], answer:'watch',
+    explain:'사역동사 let + O + 원형부정사 (~가 ~하게 허락하다)'},
+  {id:24, section:'s4', type:'choice', src:'사역동사 make',
+    ko:'그 영화는 나를 울게 만들었다.',
+    sentence:'The movie made me ___.',
+    choices:['cry','to cry'], answer:'cry',
+    explain:'사역동사 make + O + 원형부정사 (~가 ~하게 시키다[만들다])'},
+  {id:25, section:'s4', type:'choice', src:'사역동사 have',
+    ko:'아빠는 내가 방을 청소하도록 시키셨다.',
+    sentence:'Dad had me ___ my room.',
+    choices:['clean','to clean'], answer:'clean',
+    explain:'사역동사 have + O + 원형부정사 (~가 ~하도록 시키다)'},
+  {id:26, section:'s4', type:'choice', src:'준사역동사 help',
+    ko:'그녀는 내가 저녁을 요리하도록 도와주었다.',
+    sentence:'She helped me ___ dinner.',
+    choices:['cook','cooking'], answer:'cook',
+    explain:'help + O + 원형부정사 (또는 to부정사). 두 가지 다 가능하나 -ing형은 불가'},
+  {id:27, section:'s4', type:'choice', src:'지각동사 see',
+    ko:'나는 그녀가 공원에서 달리는 것을 보았다.',
+    sentence:'I saw her ___ in the park.',
+    choices:['run','to run'], answer:'run',
+    explain:'지각동사 see + O + 원형부정사'},
+  {id:28, section:'s4', type:'choice', src:'지각동사 hear',
+    ko:'나는 그가 노래하는 것을 들었다.',
+    sentence:'I heard him ___ a song.',
+    choices:['sing','to sing'], answer:'sing',
+    explain:'지각동사 hear + O + 원형부정사'},
+  {id:29, section:'s4', type:'choice', src:'지각동사 watch',
+    ko:'우리는 아이들이 노는 것을 지켜봤다.',
+    sentence:'We watched the children ___.',
+    choices:['play','to play'], answer:'play',
+    explain:'지각동사 watch + O + 원형부정사'},
+  {id:30, section:'s4', type:'choice', src:'지각동사 feel',
+    ko:'나는 누군가가 내 어깨를 만지는 것을 느꼈다.',
+    sentence:'I felt someone ___ my shoulder.',
+    choices:['touch','to touch'], answer:'touch',
+    explain:'지각동사 feel + O + 원형부정사'},
+
+  // ===== s5: 주의 - 지각동사 + 현재분사(-ing) =====
+  {id:31, section:'s5', type:'choice', src:'주의',
+    ko:'나는 누군가가 길에서 쓰레기를 버리고 있는 것을 보았다.',
+    sentence:'I saw someone ___ trash on the street.',
+    choices:['throwing','to throw'], answer:'throwing',
+    explain:'지각동사는 진행 중임을 강조할 때 현재분사(-ing)도 가능. (throw도 가능하나 보기에 없음)'},
+
+  // ===== s6: Unit Ex. A 어법 선택 (8문항) =====
+  {id:32, section:'s6', type:'choice', src:'Unit Ex. A-1',
+    sentence:'Andy saw her [ ___ ] at the bus stop.',
+    choices:['smile','to smile'], answer:'smile',
+    explain:'지각동사 see + O + 원형부정사 → smile'},
+  {id:33, section:'s6', type:'choice', src:'Unit Ex. A-2',
+    sentence:'She let me [ ___ ] that he failed the test.',
+    choices:['know','to know'], answer:'know',
+    explain:'사역동사 let + O + 원형부정사 → know'},
+  {id:34, section:'s6', type:'choice', src:'Unit Ex. A-3',
+    sentence:'I helped my dad [ ___ ] his car last Sunday.',
+    choices:['wash','washing'], answer:'wash',
+    explain:'help + O + 원형부정사(또는 to부정사). -ing형은 불가 → wash'},
+  {id:35, section:'s6', type:'choice', src:'Unit Ex. A-4',
+    sentence:'Jay asked me [ ___ ] the basketball club.',
+    choices:['to join','join'], answer:'to join',
+    explain:'ask + O + to부정사 → to join'},
+  {id:36, section:'s6', type:'choice', src:'Unit Ex. A-5',
+    sentence:'Mom made me [ ___ ] out the garbage.',
+    choices:['take','to take'], answer:'take',
+    explain:'사역동사 make + O + 원형부정사 → take'},
+  {id:37, section:'s6', type:'choice', src:'Unit Ex. A-6',
+    sentence:'My parents allowed me [ ___ ] new shoes.',
+    choices:['to buy','buying'], answer:'to buy',
+    explain:'allow + O + to부정사 → to buy'},
+  {id:38, section:'s6', type:'choice', src:'Unit Ex. A-7',
+    sentence:'Sam had the engineer [ ___ ] his cell phone.',
+    choices:['fix','fixing'], answer:'fix',
+    explain:'사역동사 have + O + 원형부정사 → fix'},
+  {id:39, section:'s6', type:'choice', src:'Unit Ex. A-8',
+    sentence:'My grandmother got me [ ___ ] her a glass of water.',
+    choices:['to bring','bringing'], answer:'to bring',
+    explain:'get + O + to부정사 → to bring'},
+
+  // ===== s7: Unit Ex. B 어법 고치기 (4문항) =====
+  {id:40, section:'s7', type:'choice', src:'Unit Ex. B-1',
+    sentence:'The teacher let us [ ___ ] home early.',
+    choices:['go','to go'], answer:'go',
+    explain:'X to go → go : 사역동사 let + O + 원형부정사'},
+  {id:41, section:'s7', type:'choice', src:'Unit Ex. B-2',
+    sentence:'I helped my mom [ ___ ] the table.',
+    choices:['clean','cleaning'], answer:'clean',
+    explain:'X cleaning → clean(또는 to clean) : help + O + 원형부정사/to부정사. -ing형 불가'},
+  {id:42, section:'s7', type:'choice', src:'Unit Ex. B-3',
+    sentence:'A police officer ordered the car [ ___ ].',
+    choices:['to stop','stopped'], answer:'to stop',
+    explain:'X stopped → to stop : order + O + to부정사'},
+  {id:43, section:'s7', type:'choice', src:'Unit Ex. B-4',
+    sentence:'We saw the monkey [ ___ ] the banana.',
+    choices:['eat','ate'], answer:'eat',
+    explain:'X ate → eat(또는 eating) : 지각동사 see + O + 원형부정사/현재분사'},
+
+  // ===== s8: Unit Ex. C 어순배열 (5문항) =====
+  {id:44, section:'s8', type:'order', src:'Unit Ex. C-1',
+    prompt:'나는 밖에서 개가 시끄럽게 짖는 것을 들었다. (a dog, loudly, bark, hear)',
+    before:'I', after:'outside.',
+    words:['heard','a','dog','bark','loudly'],
+    answer:'heard a dog bark loudly',
+    explain:'지각동사 hear + O(a dog) + 원형부정사(bark) + 부사(loudly)'},
+  {id:45, section:'s8', type:'order', src:'Unit Ex. C-2',
+    prompt:'선생님은 학생들이 칠판 위에 수학 문제들을 풀도록 하셨다. (solve, have, math problems, the students)',
+    before:'The teacher', after:'on the board.',
+    words:['had','the','students','solve','math','problems'],
+    answer:'had the students solve math problems',
+    explain:'사역동사 have + O(the students) + 원형부정사(solve) + math problems'},
+  {id:46, section:'s8', type:'order', src:'Unit Ex. C-3',
+    prompt:'의사는 나에게 충분한 휴식을 취하라고 조언했다. (get, me, advise, enough rest)',
+    before:'The doctor', after:'.',
+    words:['advised','me','to','get','enough','rest'],
+    answer:'advised me to get enough rest',
+    explain:'advise + O(me) + to부정사(to get) + enough rest'},
+  {id:47, section:'s8', type:'order', src:'Unit Ex. C-4',
+    prompt:'우리 형은 내가 숙제를 끝내는 것을 항상 도와준다. (finish, my homework, help, me)',
+    before:'My brother always', after:'.',
+    words:['helps','me','finish','my','homework'],
+    answer:'helps me finish my homework',
+    explain:'help + O(me) + 원형부정사(finish) + my homework. (to finish도 가능)'},
+  {id:48, section:'s8', type:'order', src:'Unit Ex. C-5',
+    prompt:'우리는 우리 팀이 경기에서 이기기를 기대한다. (our team, win, expect, the match)',
+    before:'We', after:'.',
+    words:['expect','our','team','to','win','the','match'],
+    answer:'expect our team to win the match',
+    explain:'expect + O(our team) + to부정사(to win) + the match'},
+];
+
+const SECTIONS_INFO = [
+  {key:'s1', name:'POINT 8 예문  to부정사 목적격보어'},
+  {key:'s2', name:'POINT 8 암기 필수  to부정사를 보어로 가지는 동사'},
+  {key:'s3', name:'POINT 9 예문  원형부정사 목적격보어'},
+  {key:'s4', name:'POINT 9 암기 필수  사역동사 / 지각동사'},
+  {key:'s5', name:'주의  지각동사 + 현재분사(-ing)'},
+  {key:'s6', name:'Unit Ex. A  어법 선택'},
+  {key:'s7', name:'Unit Ex. B  어법 고치기'},
+  {key:'s8', name:'Unit Ex. C  어순배열'},
+];
+
+const TIMER_CHOICE = 7;
+const TIMER_ORDER = 30;
+const HISTORY_KEY = 'to_inf_unit3_history_v1';
+
+let selectedSections = ['s1','s2','s3','s4','s5','s6','s7','s8'];
+let userTotal = 20;
+let questions = [];
+let idx = 0;
+let results = {};
+let revealed = {};
+let screen = 'intro';
+let wordBanks = {};
+let wordPicks = {};
+let timerInterval = null;
+let timeLeft = 0;
+let startTime = 0;
+let advancing = false;
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function getAvailableQuestions(){
+  return ALL_Q.filter(q => selectedSections.includes(q.section));
+}
+
+function loadHistory(){
+  try{
+    const h = localStorage.getItem(HISTORY_KEY);
+    return h ? JSON.parse(h) : [];
+  } catch(e){ return []; }
+}
+
+function saveHistoryEntry(entry){
+  const h = loadHistory();
+  h.unshift(entry);
+  if(h.length > 20) h.splice(20);
+  try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch(e){}
+}
+
+function clearHistory(){
+  if(!confirm('모든 학습 기록을 삭제할까요?')) return;
+  try{ localStorage.removeItem(HISTORY_KEY); } catch(e){}
+  render();
+}
+
+function formatDate(iso){
+  const d = new Date(iso);
+  const now = new Date();
+  const sameDay = d.toDateString() === now.toDateString();
+  const yesterday = new Date(now); yesterday.setDate(yesterday.getDate()-1);
+  const sameYesterday = d.toDateString() === yesterday.toDateString();
+  const hh = String(d.getHours()).padStart(2,'0');
+  const mm = String(d.getMinutes()).padStart(2,'0');
+  if(sameDay) return `오늘 ${hh}:${mm}`;
+  if(sameYesterday) return `어제 ${hh}:${mm}`;
+  return `${d.getMonth()+1}/${d.getDate()} ${hh}:${mm}`;
+}
+
+function formatDuration(sec){
+  const m = Math.floor(sec/60);
+  const s = sec%60;
+  if(m === 0) return `${s}초`;
+  return `${m}분 ${s}초`;
+}
+
+function start(){
+  const pool = getAvailableQuestions();
+  if(pool.length === 0) return;
+  const n = Math.min(Math.max(1, userTotal), pool.length);
+  questions = shuffle(pool).slice(0, n);
+  idx = 0;
+  results = {};
+  revealed = {};
+  wordBanks = {};
+  wordPicks = {};
+  advancing = false;
+  startTime = Date.now();
+  screen = 'quiz';
+  initOrder();
+  render();
+  startTimer();
+}
+
+function initOrder(){
+  const q = questions[idx];
+  if(!q || q.type !== 'order') return;
+  if(wordBanks[idx]) return;
+  wordBanks[idx] = shuffle(q.words);
+  wordPicks[idx] = [];
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  const q = questions[idx];
+  const seconds = q.type === 'order' ? TIMER_ORDER : TIMER_CHOICE;
+  timeLeft = seconds;
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      onTimeout();
+    } else {
+      updateTimerDisplay();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const q = questions[idx];
+  if(!q) return;
+  const seconds = q.type === 'order' ? TIMER_ORDER : TIMER_CHOICE;
+  const fill = document.getElementById('timer-fill');
+  const text = document.getElementById('timer-text');
+  if(fill){
+    const pct = Math.max(0, (timeLeft/seconds)*100);
+    fill.style.width = pct + '%';
+    if(timeLeft <= 3){
+      fill.style.background = 'var(--red)';
+    } else if(timeLeft <= Math.ceil(seconds*0.4)){
+      fill.style.background = 'var(--amber)';
+    } else {
+      fill.style.background = 'var(--green)';
+    }
+  }
+  if(text){
+    text.textContent = `⏱ ${timeLeft}초`;
+    text.className = 'timer-text';
+    if(timeLeft <= 3) text.classList.add('danger');
+    else if(timeLeft <= Math.ceil(seconds*0.4)) text.classList.add('warn');
+  }
+}
+
+function onTimeout(){
+  if(advancing || revealed[idx]) return;
+  advancing = true;
+  const q = questions[idx];
+  const origIdx = ALL_Q.indexOf(q);
+  results[origIdx] = {correct:false, userAns:'__timeout__', q};
+  revealed[idx] = true;
+  render();
+  advancing = false;
+}
+
+function selectChoice(choice){
+  if(revealed[idx] || advancing) return;
+  advancing = true;
+  clearInterval(timerInterval);
+  const q = questions[idx];
+  const origIdx = ALL_Q.indexOf(q);
+  const correct = choice === q.answer;
+  results[origIdx] = {correct, userAns:choice, q};
+  revealed[idx] = true;
+  render();
+  advancing = false;
+}
+
+function pickWord(bankIdx){
+  if(revealed[idx]) return;
+  if(!wordPicks[idx]) wordPicks[idx] = [];
+  if(wordPicks[idx].includes(bankIdx)) return;
+  wordPicks[idx].push(bankIdx);
+  render();
+}
+
+function unpickWord(pos){
+  if(revealed[idx]) return;
+  if(!wordPicks[idx]) return;
+  wordPicks[idx].splice(pos, 1);
+  render();
+}
+
+function submitOrder(){
+  if(revealed[idx] || advancing) return;
+  const picks = wordPicks[idx] || [];
+  const bank = wordBanks[idx];
+  if(picks.length < bank.length) return;
+  advancing = true;
+  clearInterval(timerInterval);
+  const q = questions[idx];
+  const userAns = picks.map(i => bank[i]).join(' ');
+  const norm = s => s.toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim();
+  const correct = norm(userAns) === norm(q.answer);
+  const origIdx = ALL_Q.indexOf(q);
+  results[origIdx] = {correct, userAns, q};
+  revealed[idx] = true;
+  render();
+  advancing = false;
+}
+
+function nextQ(){
+  if(idx < questions.length-1){
+    idx++;
+    initOrder();
+    render();
+    startTimer();
+  } else {
+    clearInterval(timerInterval);
+    const totalAnswered = Object.keys(results).length;
+    const correctCount = Object.values(results).filter(r=>r.correct).length;
+    const duration = Math.round((Date.now() - startTime)/1000);
+    saveHistoryEntry({
+      date: new Date().toISOString(),
+      total: totalAnswered,
+      correct: correctCount,
+      percent: Math.round(correctCount/totalAnswered*100),
+      duration: duration,
+      sections: [...selectedSections]
+    });
+    screen = 'result';
+    render();
+  }
+}
+
+function backToIntro(){
+  if(!confirm('처음 화면으로 돌아갈까요? 진행 중인 답안은 저장되지 않습니다.')) return;
+  clearInterval(timerInterval);
+  screen = 'intro';
+  render();
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if(screen === 'intro') app.innerHTML = renderIntro();
+  else if(screen === 'quiz') app.innerHTML = renderQuiz();
+  else app.innerHTML = renderResult();
+  attachEvents();
+}
+
+function renderIntro(){
+  const totalAvail = getAvailableQuestions().length;
+  const history = loadHistory();
+  const canStart = totalAvail > 0 && userTotal >= 1;
+
+  const sectionsHTML = SECTIONS_INFO.map(s=>{
+    const count = ALL_Q.filter(q=>q.section===s.key).length;
+    const checked = selectedSections.includes(s.key) ? 'checked' : '';
+    return `<label class="section-row">
+      <input type="checkbox" data-section="${s.key}" ${checked}>
+      <span>${s.name}</span>
+      <span class="count">${count}문항</span>
+    </label>`;
+  }).join('');
+
+  const histHTML = history.length === 0
+    ? `<div class="history-empty">아직 기록이 없어요</div>`
+    : history.slice(0,5).map(h=>{
+        return `<div class="history-row">
+          <span class="history-date">${formatDate(h.date)}</span>
+          <span>
+            <span class="history-score">${h.correct}/${h.total}</span>
+            <span class="history-pct">${h.percent}% · ${formatDuration(h.duration)}</span>
+          </span>
+        </div>`;
+      }).join('');
+
+  return `
+<div class="brand">리드림영어학원</div>
+<div style="text-align:center;"><div class="unit-badge">Unit 3 · 목적격보어로 쓰이는 부정사</div></div>
+<div class="intro-title">목적격보어로 쓰이는<br>부정사 종합 복습</div>
+<div class="intro-sub">POINT 8·9 · Unit Exercise A·B·C</div>
+
+<div class="block">
+  <div class="block-title">📌 학습 범위 선택</div>
+  <div class="section-list">${sectionsHTML}</div>
+  <div class="settings-row">
+    <label>출제 문항 수</label>
+    <div>
+      <input type="number" id="inp-total" value="${userTotal}" min="1" max="${ALL_Q.length}">
+      <span class="max-hint">/ 최대 ${totalAvail}</span>
+    </div>
+  </div>
+  <div class="timer-info">
+    <div class="timer-pill"><strong>${TIMER_CHOICE}초</strong><span>객관식</span></div>
+    <div class="timer-pill"><strong>${TIMER_ORDER}초</strong><span>어순배열</span></div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">📊 최근 기록</div>
+  ${histHTML}
+  ${history.length>0 ? '<button class="history-clear" id="clear-history">기록 모두 삭제</button>' : ''}
+</div>
+
+<div class="block">
+  <div class="block-title">📖 POINT 8  to부정사를 목적격보어로</div>
+  <div class="verb-table">
+    <div class="verb-item"><strong>ask</strong> A to do</div><div class="verb-item">A가 ~해주길 부탁하다</div>
+    <div class="verb-item"><strong>allow</strong> A to do</div><div class="verb-item">A가 ~하게 허락하다</div>
+    <div class="verb-item"><strong>order</strong> A to do</div><div class="verb-item">A에게 ~하게 지시하다</div>
+    <div class="verb-item"><strong>get</strong> A to do</div><div class="verb-item">A에게 ~하게 하다</div>
+    <div class="verb-item"><strong>want</strong> A to do</div><div class="verb-item">A가 ~해주길 원하다</div>
+    <div class="verb-item"><strong>enable</strong> A to do</div><div class="verb-item">A가 ~할 수 있게 하다</div>
+    <div class="verb-item"><strong>persuade</strong> A to do</div><div class="verb-item">A가 ~하도록 설득하다</div>
+    <div class="verb-item"><strong>advise</strong> A to do</div><div class="verb-item">A가 ~하게 조언하다</div>
+    <div class="verb-item"><strong>motivate</strong> A to do</div><div class="verb-item">A가 ~하게 동기 부여하다</div>
+    <div class="verb-item"><strong>tell</strong> A to do</div><div class="verb-item">A가 ~하게 말하다</div>
+    <div class="verb-item"><strong>warn</strong> A to do</div><div class="verb-item">A가 ~하게 경고하다</div>
+    <div class="verb-item"><strong>expect</strong> A to do</div><div class="verb-item">A가 ~하기를 기대하다</div>
+    <div class="verb-item"><strong>encourage</strong> A to do</div><div class="verb-item">A가 ~하게 격려하다</div>
+    <div class="verb-item"><strong>cause</strong> A to do</div><div class="verb-item">A가 ~하게 하다[만들다]</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">📖 POINT 9  원형부정사를 목적격보어로</div>
+  <div class="verb-table">
+    <div class="verb-item"><strong>let</strong> A do</div><div class="verb-item">A가 ~하게 하다</div>
+    <div class="verb-item"><strong>make</strong> A do</div><div class="verb-item">A가 ~하게 시키다[만들다]</div>
+    <div class="verb-item"><strong>have</strong> A do</div><div class="verb-item">A가 ~하게 시키다</div>
+    <div class="verb-item"><strong>help</strong> A do[to do]</div><div class="verb-item">A가 ~하게 돕다</div>
+    <div class="verb-item"><strong>see</strong> A do</div><div class="verb-item">A가 ~하는 것을 보다</div>
+    <div class="verb-item"><strong>hear</strong> A do</div><div class="verb-item">A가 ~하는 것을 듣다</div>
+    <div class="verb-item"><strong>watch</strong> A do</div><div class="verb-item">A가 ~하는 것을 보다</div>
+    <div class="verb-item"><strong>feel</strong> A do</div><div class="verb-item">A가 ~하는 것을 느끼다</div>
+  </div>
+  <div class="notice-box">⚠️ 지각동사 (see/hear/watch/feel)는 진행 중임을 강조할 경우 목적격보어 자리에 현재분사(-ing)도 올 수 있어요.<br>예: I saw someone <strong>throwing</strong> trash on the street.</div>
+</div>
+
+<button class="start-btn" id="start" ${canStart?'':'disabled'}>학습 시작하기</button>
+${totalAvail===0 ? '<div class="start-warn">학습 범위를 하나 이상 선택하세요</div>' : ''}
+${userTotal > totalAvail ? `<div class="start-warn">문항 수가 선택 범위(${totalAvail})보다 많아요</div>` : ''}
+`;
+}
+
+function renderQuiz(){
+  const q = questions[idx];
+  const done = revealed[idx];
+  const result = done ? results[ALL_Q.indexOf(q)] : null;
+  const progressPct = ((idx+1)/questions.length)*100;
+  let typeLabel, typeCls;
+  if(q.type === 'order'){ typeLabel = '유형 · 어순배열'; typeCls = 'order'; }
+  else { typeLabel = '유형 · 객관식'; typeCls = 'choice'; }
+
+  let body = '';
+  if(q.type === 'choice') body = renderChoice(q, done, result);
+  else body = renderOrder(q, done, result);
+
+  const timerHTML = done ? '' : `
+    <div class="timer-bar"><div class="timer-bar-fill" id="timer-fill" style="width:100%"></div></div>
+    <div class="timer-text" id="timer-text">⏱ ${timeLeft}초</div>
+  `;
+
+  return `
+<div class="quiz-top">
+  <div class="q-counter"><strong>${idx+1}</strong> / ${questions.length}</div>
+  <button class="exit-btn" id="exit">← 처음으로</button>
+</div>
+<div class="progress"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+${timerHTML}
+
+<div class="q-card">
+  <span class="type-badge ${typeCls}">${typeLabel}</span>
+  <span class="q-source">${q.src}</span>
+  ${body}
+</div>
+
+${done ? `<button class="next-btn" id="next">${idx < questions.length-1 ? '다음 문제 →' : '결과 보기 →'}</button>` : ''}
+`;
+}
+
+function renderChoice(q, done, result){
+  const koHTML = q.ko ? `<div class="q-ko-label">${q.ko}</div>` : '';
+  const sentenceHTML = `<div class="q-sentence">${renderBlank(q.sentence)}</div>`;
+  return `
+<div class="q-prompt">빈칸에 알맞은 것을 고르세요.</div>
+${koHTML}
+${sentenceHTML}
+<div class="choices">
+  ${q.choices.map((c,i)=>{
+    let cls='choice-btn';
+    if(done){
+      if(c === q.answer) cls += ' correct';
+      else if(result.userAns === c) cls += ' wrong';
+    }
+    const mark = String.fromCharCode(65+i);
+    return `<button class="${cls}" data-choice="${escapeAttr(c)}" ${done?'disabled':''}>
+      <span class="choice-mark">${mark}</span>
+      <span>${c}</span>
+    </button>`;
+  }).join('')}
+</div>
+${done ? renderFeedback(result, q.answer, q.explain) : ''}
+`;
+}
+
+function renderOrder(q, done, result){
+  const bank = wordBanks[idx] || [];
+  const picks = wordPicks[idx] || [];
+  const allPicked = picks.length === bank.length;
+
+  let contextHTML = '';
+  if(q.before !== undefined || q.after !== undefined){
+    contextHTML = `<div class="order-context">${q.before||''} <span class="context-blank"></span> ${q.after||''}</div>`;
+  }
+
+  let answerHTML;
+  if(picks.length === 0){
+    answerHTML = '<span class="empty-hint">아래 단어를 순서대로 탭하세요</span>';
+  } else {
+    answerHTML = picks.map((bi, pos)=>
+      `<button class="picked-word" data-pick-pos="${pos}" ${done?'disabled':''}>${bank[bi]}</button>`
+    ).join('');
+  }
+
+  const bankHTML = bank.map((w, bi)=>{
+    const used = picks.includes(bi);
+    return `<button class="word-btn ${used?'used':''}" data-bank-idx="${bi}" ${(used||done)?'disabled':''}>${w}</button>`;
+  }).join('');
+
+  const answerCls = done ? (result.correct?'correct':'wrong') : '';
+
+  return `
+<div class="q-prompt">${q.prompt||''}</div>
+${contextHTML}
+<div class="answer-area ${answerCls}">
+  ${answerHTML}
+</div>
+<div class="word-bank">${bankHTML}</div>
+${!done ? `<button class="submit-btn" id="submit-order" ${allPicked?'':'disabled'}>${allPicked?'정답 확인':`단어 ${bank.length-picks.length}개 더 선택`}</button>` : ''}
+${done ? renderFeedback(result, q.answer, q.explain) : ''}
+`;
+}
+
+function renderBlank(sentence){
+  return sentence.replace(/___+/g, '<span class="blank-slot"></span>');
+}
+
+function escapeAttr(s){
+  return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function renderFeedback(result, ans, explain){
+  if(result.userAns === '__timeout__'){
+    return `<div class="feedback timeout">
+      <div class="feedback-title">⏱ 시간 초과 · 정답: <span class="correct-ans">${ans}</span></div>
+      <div>${explain}</div>
+    </div>`;
+  }
+  if(result.correct){
+    return `<div class="feedback ok">
+      <div class="feedback-title">✓ 정답!</div>
+      <div>${explain}</div>
+    </div>`;
+  }
+  return `<div class="feedback no">
+    <div class="feedback-title">✗ 정답: <span class="correct-ans">${ans}</span></div>
+    <div>${explain}</div>
+  </div>`;
+}
+
+function renderResult(){
+  const totalAnswered = Object.keys(results).length;
+  const correctCount = Object.values(results).filter(r=>r.correct).length;
+  const wrongCount = totalAnswered - correctCount;
+  const pct = totalAnswered>0 ? Math.round(correctCount/totalAnswered*100) : 0;
+  const duration = Math.round((Date.now() - startTime)/1000);
+
+  let emoji = '🎉', msg = '훌륭해요!';
+  if(pct < 60){ emoji = '💪'; msg = '한 번 더 복습해봐요!'; }
+  else if(pct < 80){ emoji = '👍'; msg = '거의 다 왔어요!'; }
+  else if(pct < 100){ emoji = '✨'; msg = '아주 잘했어요!'; }
+  else { emoji = '🏆'; msg = '완벽해요!'; }
+
+  const wrongList = Object.entries(results).filter(([k,r])=>!r.correct);
+  let reviewHTML = '';
+  if(wrongList.length > 0){
+    reviewHTML = `<div class="review-title">오답 리뷰 (${wrongList.length}문항)</div>` +
+      wrongList.map(([k,r])=>{
+        const q = r.q;
+        let qText = '';
+        if(q.type === 'choice'){
+          if(q.ko){
+            qText = `<span style="color:var(--muted);font-size:11px;">${q.ko}</span><br>`;
+          }
+          qText += renderBlank(q.sentence || '');
+        } else {
+          qText = (q.prompt||'') + '<br>';
+          qText += `<span style="color:var(--muted);">${q.before||''} ___ ${q.after||''}</span>`;
+        }
+        const correctAns = q.answer;
+        let userAnsDisplay;
+        if(r.userAns === '__timeout__'){
+          userAnsDisplay = '<span class="review-val timeout">⏱ 시간 초과</span>';
+        } else {
+          userAnsDisplay = `<span class="review-val wrong">${r.userAns}</span>`;
+        }
+        return `<div class="review-card">
+          <div class="review-num">${q.src}</div>
+          <div class="review-q">${qText}</div>
+          <div class="review-ans">
+            <span class="review-label">내 답</span>
+            ${userAnsDisplay}
+          </div>
+          <div class="review-ans">
+            <span class="review-label">정답</span>
+            <span class="review-val correct">${correctAns}</span>
+          </div>
+          <div class="review-explain">${q.explain}</div>
+        </div>`;
+      }).join('');
+  }
+
+  return `
+<div class="brand">리드림영어학원</div>
+<div class="result-hero">
+  <div class="result-emoji">${emoji}</div>
+  <div class="result-msg">${msg}</div>
+  <div class="result-score">${correctCount}<span class="total">/${totalAnswered}</span></div>
+  <div class="result-percent">정답률 ${pct}%</div>
+  <div class="result-time">소요 시간 ${formatDuration(duration)}</div>
+</div>
+
+${reviewHTML}
+
+<button class="retry-btn" id="retry-all">새 문제로 다시 풀기</button>
+${wrongCount>0 ? `<button class="review-wrong-only" id="retry-wrong">틀린 문제만 다시 풀기 (${wrongCount}문항)</button>` : ''}
+<button class="home-btn" id="home">처음 화면으로</button>
+`;
+}
+
+function attachEvents(){
+  document.querySelectorAll('input[type="checkbox"][data-section]').forEach(cb=>{
+    cb.onchange = ()=>{
+      const k = cb.getAttribute('data-section');
+      if(cb.checked){
+        if(!selectedSections.includes(k)) selectedSections.push(k);
+      } else {
+        selectedSections = selectedSections.filter(s=>s!==k);
+      }
+      render();
+    };
+  });
+
+  const inpTotal = document.getElementById('inp-total');
+  if(inpTotal){
+    inpTotal.onchange = ()=>{
+      userTotal = Math.max(1, parseInt(inpTotal.value)||1);
+      render();
+    };
+  }
+
+  const startBtn = document.getElementById('start');
+  if(startBtn) startBtn.onclick = start;
+
+  const clearBtn = document.getElementById('clear-history');
+  if(clearBtn) clearBtn.onclick = clearHistory;
+
+  const exitBtn = document.getElementById('exit');
+  if(exitBtn) exitBtn.onclick = backToIntro;
+
+  document.querySelectorAll('.choice-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      const c = btn.getAttribute('data-choice');
+      if(c !== null) selectChoice(c);
+    };
+  });
+
+  document.querySelectorAll('.word-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      const bi = parseInt(btn.getAttribute('data-bank-idx'));
+      if(!isNaN(bi)) pickWord(bi);
+    };
+  });
+
+  document.querySelectorAll('.picked-word').forEach(btn=>{
+    btn.onclick = ()=>{
+      const pos = parseInt(btn.getAttribute('data-pick-pos'));
+      if(!isNaN(pos)) unpickWord(pos);
+    };
+  });
+
+  const submitOrderBtn = document.getElementById('submit-order');
+  if(submitOrderBtn) submitOrderBtn.onclick = submitOrder;
+
+  const nextBtn = document.getElementById('next');
+  if(nextBtn) nextBtn.onclick = nextQ;
+
+  const retryAll = document.getElementById('retry-all');
+  if(retryAll) retryAll.onclick = start;
+
+  const retryWrong = document.getElementById('retry-wrong');
+  if(retryWrong) retryWrong.onclick = ()=>{
+    const wrongQs = Object.entries(results).filter(([k,r])=>!r.correct).map(([k,r])=>r.q);
+    if(wrongQs.length === 0) return;
+    questions = shuffle(wrongQs);
+    idx=0; results={}; revealed={};
+    wordBanks={}; wordPicks={};
+    advancing = false;
+    startTime = Date.now();
+    screen='quiz';
+    initOrder();
+    render();
+    startTimer();
+  };
+
+  const homeBtn = document.getElementById('home');
+  if(homeBtn) homeBtn.onclick = ()=>{ screen='intro'; render(); };
+}
+
+render();
+</script>
+</body>
+</html>
